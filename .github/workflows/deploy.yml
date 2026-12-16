@@ -5,6 +5,9 @@ on:
     tags:
       - "*"
 
+permissions:
+  contents: read
+
 jobs:
   prepare-to-publish:
     runs-on: ubuntu-latest
@@ -32,6 +35,8 @@ jobs:
   publish:
     needs: prepare-to-publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
@@ -64,6 +69,8 @@ jobs:
   documentation:
     needs: prepare-to-publish
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
